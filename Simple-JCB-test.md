@@ -4,7 +4,10 @@ git clone --recurse-submodules https://github.com/NOAA-EMC/RDASApp.git
 
 # Since JCB isn't a submodule yet, let's clone it to where it would normally go
 cd RDASApp/sorc
-git clone https://github.com/NOAA-EMC/jcb.git
+#git clone https://github.com/NOAA-EMC/jcb.git #I need to make a PR in NOAA-EMC/jcb for this.
+# Here is a temporary solution. Just copy my clone of jcb
+cp -r /scratch2/NCEPDEV/fv3-cam/Donald.E.Lippi/RRFSv2/PRs/RDASApp.20241209.jcb/sorc/jcb .
+
 
 # Same with JCB algorithms and RDAS. Those would normally be checked out with the initial clone.
 cd RDASApp/parm
