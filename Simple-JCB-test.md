@@ -4,12 +4,12 @@ git clone --recurse-submodules https://github.com/NOAA-EMC/RDASApp.git
 
 # Since JCB isn't a submodule yet, let's clone it to where it would normally go
 cd RDASApp/sorc
-git clone --branch feature/initial_setup https://github.com/NOAA-EMC/jcb.git
+git clone https://github.com/NOAA-EMC/jcb.git
 
 # Same with JCB algorithms and RDAS. Those would normally be checked out with the initial clone.
 cd RDASApp/parm
 git clone https://github.com/NOAA-EMC/jcb-algorithms.git
-git clone https://github.com/delippi/jcb-rdas.git
+git clone --branch feature/initial_setup https://github.com/delippi/jcb-rdas.git
 
 # Load the RDAS modules; there are python modules we need in our environment (e.g., jinja2)
 module use RDASApp/modulefiles
