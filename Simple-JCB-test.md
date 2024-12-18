@@ -5,9 +5,14 @@ git clone --recurse-submodules https://github.com/NOAA-EMC/RDASApp.git
 # Since JCB isn't a submodule yet, let's clone it to where it would normally go
 cd RDASApp/sorc
 #git clone https://github.com/NOAA-EMC/jcb.git #I need to make a PR in NOAA-EMC/jcb for this.
-# Here is a temporary solution. Just copy my clone of jcb
+# Here is temporary solution #1. Just copy my clone of jcb.
 cp -r /scratch2/NCEPDEV/fv3-cam/Donald.E.Lippi/RRFSv2/PRs/RDASApp.20241209.jcb/sorc/jcb .
-
+# Here is temporary solution #2. Clone my fork of jcb.
+git clone --branch feature/initial_setup https://github.com/delippi/jcb.git
+module use RDASApp/modulefiles
+module load RDAS/hera.intel
+cd RDASApp/sorc/jcb
+python jcb_client_init.py # kill the process if it takes longer than a few seconds.
 
 # Same with JCB algorithms and RDAS. Those would normally be checked out with the initial clone.
 cd RDASApp/parm
