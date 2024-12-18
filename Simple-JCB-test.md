@@ -1,20 +1,25 @@
 ```bash
+# Clone a fresh copy of RDASApp
 git clone --recurse-submodules https://github.com/NOAA-EMC/RDASApp.git
 
+# Since JCB isn't a submodule yet, let's clone it to where it would normally go
 cd RDASApp/sorc
-git clone https://github.com/NOAA-EMC/jcb.git
+git clone --branch feature/initial_setup https://github.com/NOAA-EMC/jcb.git
 
+# Same with JCB algorithms and RDAS. Those would normally be checked out with the initial clone.
 cd RDASApp/parm
 git clone https://github.com/NOAA-EMC/jcb-algorithms.git
 git clone https://github.com/delippi/jcb-rdas.git
 
+# Load the RDAS modules; there are python modules we need in our environment (e.g., jinja2)
 module use RDASApp/modulefiles
 module load RDAS/hera.intel
 
-# Make sure to use the full path for these!
-setenv PYTHONPATH "RDASApp/sorc/jcb/src/:$PYTHONPATH" # for cshrc
+# Add the full path to jcb/src to PYTHONPATH to add jcb module to environment. Make sure to use the full path!
+setenv PYTHONPATH "RDASApp/sorc/jcb/src/:$PYTHONPATH" # for csh
 export PYTHONPATH="RDASApp/sorc/jcb/src/:$PYTHONPATH" # for bash
 
+# Run the example python script. This script is based on global-workflow/ush/python/pygfs/task/analysis.py
 cd RDASApp/parm/jcb-rdas/test/client_integration
 python run.py
 ```
