@@ -8,7 +8,7 @@ cd RDASApp/sorc
 # Here is temporary solution #1. Just copy my clone of jcb.
 cp -r /scratch2/NCEPDEV/fv3-cam/Donald.E.Lippi/RRFSv2/PRs/RDASApp.20241209.jcb/sorc/jcb .
 # Here is temporary solution #2. Clone my fork of jcb.
-git clone --branch feature/initial_setup https://github.com/delippi/jcb.git
+git clone --branch feature/add_rdas https://github.com/delippi/jcb.git
 module use RDASApp/modulefiles
 module load RDAS/hera.intel
 cd RDASApp/sorc/jcb
