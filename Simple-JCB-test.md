@@ -7,9 +7,7 @@ export RDASApp="/path/to/where/you/cloned/RDASApp" # for bash
 # Since JCB isn't a submodule yet, let's clone it to where it would normally go
 cd $RDASApp/sorc
 #git clone https://github.com/NOAA-EMC/jcb.git #I need to make a PR in NOAA-EMC/jcb for this.
-# Here is temporary solution #1. Just copy my clone of jcb.
-cp -r /scratch2/NCEPDEV/fv3-cam/Donald.E.Lippi/RRFSv2/PRs/RDASApp.20241209.jcb/sorc/jcb .
-# Here is temporary solution #2. Clone my fork of jcb.
+# Here is a temporary solution. Clone my fork of jcb.
 git clone --branch feature/add_rdas https://github.com/delippi/jcb.git
 module use $RDASApp/modulefiles
 module load RDAS/hera.intel
