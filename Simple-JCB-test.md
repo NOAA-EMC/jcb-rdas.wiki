@@ -24,8 +24,8 @@ module use $RDASApp/modulefiles
 module load RDAS/hera.intel
 
 # Add the full path to jcb/src to PYTHONPATH to add jcb module to environment. Make sure to use the full path!
-setenv PYTHONPATH "$RDASApp/sorc/jcb/src/:$PYTHONPATH" # for csh
-export PYTHONPATH="$RDASApp/sorc/jcb/src/:$PYTHONPATH" # for bash
+setenv PYTHONPATH "${PYTHONPATH}:$RDASApp/sorc/jcb/src/:$RDASApp/build/lib/python3.*:${RDASApp}/sorc/wxflow/src" # for csh
+export PYTHONPATH="${PYTHONPATH}:$RDASApp/sorc/jcb/src/:$RDASApp/build/lib/python3.*:${RDASApp}/sorc/wxflow/src" # for bash
 
 # Run the example python script. This script is based on global-workflow/ush/python/pygfs/task/analysis.py
 cd $RDASApp/parm/jcb-rdas/test/client_integration
